@@ -19,11 +19,11 @@ public sealed class ResettableLazy<[DynamicallyAccessedMembers(DynamicallyAccess
     public ResettableLazy(Func<T> valueFactory)
     {
         _valueFactory = valueFactory;
-        Volatile.Write(ref _lazy, new Lazy<T>(_valueFactory, LazyThreadSafetyMode.ExecutionAndPublication));
+        _lazy = new Lazy<T>(_valueFactory, LazyThreadSafetyMode.ExecutionAndPublication);
     }
 
     public void Reset()
     {
-        _lazy = new Lazy<T>(_valueFactory, LazyThreadSafetyMode.ExecutionAndPublication);
+        Volatile.Write(ref _lazy, new Lazy<T>(_valueFactory, LazyThreadSafetyMode.ExecutionAndPublication));
     }
 }
